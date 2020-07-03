@@ -1,15 +1,16 @@
 import React, { useState, useContext } from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
-import { Text } from 'react-native-elements';
-import Spacer from '../components/Spacer';
+import { View, StyleSheet, TouchableOpacity, Text } from 'react-native';
+import { NavigationEvents } from 'react-navigation'
 import { Context as AuthContext } from '../context/AuthContext';
 import AuthForm from '../components/AuthForm'
+import NavLink from '../components/Navlink'
 
 const SignupScreen = ({ navigation }) => {
-    const { state, signup } = useContext(AuthContext);
+    const { state, signup, clearErrorMessage } = useContext(AuthContext);
 
     return (
         <View style={styles.container}>
+            <NavigationEvents onWillFocus={clearErrorMessage} />
             <AuthForm
                 headerText='Sign Up for Tracker'
                 errorMessage={state.errorMessage}
@@ -35,10 +36,8 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         marginBottom: 250,
-    },
-    link: {
-        color: 'blue'
     }
 });
 
 export default SignupScreen;
+
